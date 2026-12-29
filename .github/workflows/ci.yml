@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer install --no-interaction
+      - name: Start the mock API
+        run: |
+          python3 tests/mock_server.py > /dev/null &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:8765/__health
+      - run: composer test

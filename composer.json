@@ -1,0 +1,35 @@
+{
+    "name": "facturear/facturear",
+    "description": "SDK de facture.ar: facturas electrónicas de ARCA (ex AFIP) con CAE desde PHP.",
+    "type": "library",
+    "keywords": ["arca", "afip", "factura-electronica", "facturacion-electronica", "argentina", "cae", "wsfe", "monotributo", "invoice", "e-invoicing", "sdk"],
+    "homepage": "https://www.facture.ar/developers",
+    "license": "MIT",
+    "authors": [{ "name": "facture.ar", "homepage": "https://www.facture.ar" }],
+    "support": {
+        "issues": "https://github.com/facturear/facturear-php/issues",
+        "source": "https://github.com/facturear/facturear-php",
+        "docs": "https://docs.facture.ar"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.0"
+    },
+    "autoload": {
+        "psr-4": { "Facturear\\": "src/" },
+        "files": ["src/functions.php"]
+    },
+    "autoload-dev": {
+        "psr-4": { "Facturear\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
