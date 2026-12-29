@@ -15,7 +15,7 @@ Necesita PHP 8.1 o más nuevo, con las extensiones `curl` y `json`.
 
 ```bash
 composer config repositories.facturear vcs https://github.com/facturear/facturear-php
-composer require facturear/facturear:0.1.0
+composer require facturear/facturear:0.1.1
 ```
 
 Creá una API key en [facture.ar/app/api-keys](https://www.facture.ar/app/api-keys) y guardala en `FACTUREAR_API_KEY`. La clave define el entorno: con `test_sk_` las facturas son de prueba, sin valor fiscal; con `prod_sk_` son comprobantes reales. Emitir en producción por API necesita un [plan pago](https://www.facture.ar/precios).

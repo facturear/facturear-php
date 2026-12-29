@@ -7,7 +7,7 @@ namespace Facturear;
 /** Cliente de la API de facture.ar. La clave define el entorno: `test_sk_` prueba, `prod_sk_` emite de verdad. */
 class Facturear
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
     private const MAX_WAIT = 60.0;
 
     public readonly Invoices $invoices;
@@ -64,6 +64,7 @@ class Facturear
         ?string $idempotencyKey = null,
         string $accept = 'application/json',
     ): array {
+        $method = strtoupper($method);
         $url = $this->baseUrl . $path;
         $query = array_filter($query, fn (mixed $value): bool => $value !== null);
         if ($query !== []) {

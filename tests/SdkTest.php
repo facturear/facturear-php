@@ -245,6 +245,7 @@ final class SdkTest extends TestCase
         };
         // Un mail sin clave de idempotencia se podría mandar dos veces
         self::assertSame(['http_502', 1], $attempts(fn (Facturear $api) => $api->invoices->email('inv_1', 'ana@example.com'), [502, [], '<html>']));
+        self::assertSame(['http_502', 1], $attempts(fn (Facturear $api) => $api->request('post', '/api/x'), [502, [], '<html>']));
         self::assertSame(['http_502', 2], $attempts(fn (Facturear $api) => $api->invoices->create(['impTotal' => 1]), [502, [], '<html>']));
         self::assertSame(['http_429', 1], $attempts(fn (Facturear $api) => $api->invoices->list(), [429, [], '{}']));
         $busy = [409, [], '{"code":"IDEMPOTENCY_KEY_IN_PROGRESS"}'];
