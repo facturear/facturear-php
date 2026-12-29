@@ -11,7 +11,7 @@ SDK de [facture.ar](https://www.facture.ar) para PHP. Emite facturas electrónic
 
 ## Instalación
 
-Necesita PHP 8.1 o más nuevo, con las extensiones `curl` y `json`.
+Necesita PHP 8.1 o más nuevo, con las extensiones `curl` y `json`. Para versiones más viejas, desde la 5.4, usá [facturear-php-legacy](https://github.com/facturear/facturear-php-legacy).
 
 ```bash
 composer config repositories.facturear vcs https://github.com/facturear/facturear-php
